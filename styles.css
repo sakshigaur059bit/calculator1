@@ -1,0 +1,161 @@
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes button-press {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+}
+
+@keyframes display-update {
+    from {
+        opacity: 0.5;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradient-animation 15s ease infinite;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+[data-bs-theme="dark"] body {
+    background: linear-gradient(-45deg, #0b0207, #2c001e, #00223e, #003c2d);
+    background-size: 400% 400%;
+    animation: gradient-animation 15s ease infinite;
+}
+
+
+.calculator-root {
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    transition: background-color 0.3s ease;
+}
+
+[data-bs-theme="dark"] .calculator-root {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.display {
+    animation: display-update 0.2s ease-out;
+    min-height: 80px;
+    font-size: 3rem;
+    background: rgba(0, 0, 0, 0.2);
+    color: rgb(236, 26, 26);
+    border-radius: 12px !important;
+    border: none;
+}
+
+.subdisplay {
+    color: rgba(25, 128, 212, 0.7);
+}
+
+[data-bs-theme="dark"] .subdisplay {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.keypad button {
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: white;
+}
+
+.keypad button:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.keypad button:active {
+  animation: button-press 0.1s forwards;
+}
+
+.keypad .btn-light {
+    background: rgba(255, 255, 255, 0.15);
+    color: blueviolet;
+}
+.keypad .btn-light:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: blueviolet;
+}
+
+.keypad .btn-warning {
+    background-color: #ff9f0a;
+    color: blueviolet;
+}
+.keypad .btn-warning:hover {
+    background-color: #ffb03a;
+}
+
+.keypad .btn-danger {
+    background-color: #ff3b30;
+    color: rgb(26, 3, 235);
+}
+.keypad .btn-danger:hover {
+    background-color: #ff5c54;
+}
+
+.keypad .btn-secondary {
+    background-color: #6c757d;
+    color: rgb(219, 11, 11);
+}
+.keypad .btn-secondary:hover {
+    background-color: #868e96;
+}
+
+.keypad .btn-primary {
+    background-color: #007aff;
+    color: rgb(223, 11, 11);
+}
+.keypad .btn-primary:hover {
+    background-color: #3395ff;
+}
+
+[data-bs-theme="dark"] .keypad .btn-light {
+    background: rgba(255, 255, 255, 0.1);
+}
+[data-bs-theme="dark"] .keypad .btn-light:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.note {
+    font-style: italic;
+    color: rgba(250, 30, 30, 0.8) !important;
+}
+
+[data-bs-theme="dark"] .note {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.form-check-label {
+    color: rgb(236, 177, 15);
+}
+
+[data-bs-theme="dark"] .form-check-label {
+    color: rgba(146, 12, 236, 0.8);
+}
+
+h1 {
+    color: rgb(233, 36, 36);
+}
+
+
